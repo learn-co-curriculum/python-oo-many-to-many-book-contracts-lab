@@ -1,116 +1,104 @@
-# Many-to-many Object Relationships Lab
+Many-to-Many Object Relationships Lab
+Description
 
-Now that we have learned about several types of relationships it's time to build 
-one of our own. In this lab you will be creating a many-to many relationship in 
-python 
+This project models a many-to-many relationship between Authors and Books using Python object-oriented programming. The relationship is managed through an intermediary Contract class, which acts as the single source of truth connecting authors to books while storing additional relationship data such as contract date and royalties.
 
-## The Scenario 
+This design mirrors real-world systems and database join tables, allowing multiple authors to be associated with multiple books in a clean, scalable way.
 
-We are tasked with building a model to aid in building contracts for books with 
-multiple authors. As a part of this model we need to create an Author model, a Book 
-model and a Contract model. Authors can have many books through contracts, and books 
-can have many authors through contacts.
+Project Structure
 
-## Tools & Resources 
-- [Github Repo](https://github.com/learn-co-curriculum/python-oo-many-to-many-book-contracts-lab)
-- [Python classes](https://docs.python.org/3/tutorial/classes.html)
+The application consists of three core classes:
 
-## Instructions
+Book
+Represents a book that can have multiple authors through contracts.
 
-### Task 1: Define the Problem
+Author
+Represents an author who can be associated with multiple books through contracts.
 
-Build a model a many to many relationship between Books and Authors:
+Contract
+Acts as a join class connecting authors and books. It stores metadata about the relationship, including contract date and royalties earned.
 
-* Build Book class
-* Build Author class
-* Build Contract class
-* Build connecting methods between all
+Relationships
 
-### Task 2: Determine the Design
+This project implements a many-to-many relationship:
 
-#### Book:
-* Attributes:
-  * title (string)
-  * all (array) 
-* Methods:
-  * contracts()
-  * authors()
+An author can write many books
+A book can have many authors
+Neither class owns the relationship directly
+All relationships are stored and queried through the Contract class
 
-#### Authors:
-* Attributes:
-  * name (string)
-  * all (array)
-* Methods:
-  * contracts()
-  * books()
-  * sign_contracts(book,date,royalties)
-  * total_royalties()
+The Contract class serves as the single source of truth for all relationships.
 
-#### Contracts:
-* Attributes:
-  * author (Author class), 
-  * book (Book class), 
-  * date (string), 
-  * royalties (integer)
-  * all (array)
-* Methods:
-  * contracts_by_date()
+Features
 
-### Task 3: Develop, Test, and Refine the Code
+Book
 
-#### Step 1: Create feature branch
+Stores a title
 
-#### Step 2: Create Book class
+Tracks all book instances
 
-* `__init__`: title
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * authors()- This method should return a list of related authors using the Contract class as an intermediary
+Retrieves related contracts
 
-#### Step 3: Authors
+Retrieves related authors through contracts
 
-* `__init__`: name (string)
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * books()- This method should return a list of related books using the Contract class as an intermediary
-  * sign_contracts(book,date,royalties)- This method should create and return a new Contract object between the author and the specified book with the specified date and royalties
-  * total_royalties()- This method should return the total amount of royalties that the author has earned from all of their contracts
+Author
 
-#### Step 4: Contracts
+Stores a name
 
-* `__init__`:
-  * author
-  * book
-  * date 
-  * royalties 
-* Class attributes: all
-* Properties: All properties should raise an exception if not valid
-  * author: Is an instance of Author class
-  * book:  Is an instance of Book class
-  * date: Is an instance of a str
-  * royalties:  Is an instance of an int
-* Class Methods: contracts_by_date()- This method should return all contracts that have the same date as the date passed into the method
+Tracks all author instances
 
-#### Step 6: Push feature branch and open a PR on GitHub
+Retrieves related contracts
 
-#### Step 7: Merge to main
+Retrieves related books through contracts
 
-### Task 4: Document and Maintain
+Can sign new contracts with books
 
-Best Practice documentation steps:
-* Add comments to the code to explain purpose and logic, clarifying intent and functionality of your code to other developers.
-* Update README text to reflect the functionality of the application following https://makeareadme.com. 
-  * Add screenshot of completed work included in Markdown in README.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data
+Calculates total royalties earned across all contracts
 
-## Important Submission Note
+Contract
 
-Before you submit your solution, you need to save your progress with git.
+Connects one author and one book
 
-* Add your changes to the staging area by executing git add .
-* Create a commit by executing git commit -m "Your commit message"
-* Push your commits to GitHub by executing git push origin main
+Stores date and royalty information
+
+Validates all attributes on creation
+
+Tracks all contract instances
+
+Filters contracts by date
+
+Design Principles
+
+One source of truth for relationships
+
+No duplicate data storage
+
+Relationships are queried dynamically
+
+Join class owns relationship metadata
+
+Scales cleanly and mirrors database design
+
+Testing
+
+All functionality is verified using pytest. Tests validate:
+
+Object initialization
+
+Relationship integrity
+
+Type validation
+
+Relationship traversal
+
+Aggregation logic
+
+Class-level query methods
+
+How to Run Tests
+
+Run the full test suite using pytest to ensure all relationships and validations behave as expected.
+
+Notes
+
+This project focuses on understanding and implementing object relationships rather than UI or user interaction. The primary goal is to practice translating conceptual relationship models into clean, maintainable Python code.
