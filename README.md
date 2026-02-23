@@ -1,116 +1,149 @@
-# Many-to-many Object Relationships Lab
+# Many-to-Many Relationship: Books, Authors & Contracts
+## Overview
 
-Now that we have learned about several types of relationships it's time to build 
-one of our own. In this lab you will be creating a many-to many relationship in 
-python 
+In this lab, we implement a many-to-many relationship in Python between Author and Book using an intermediary Contract class.
 
-## The Scenario 
+- An author can have many Books
 
-We are tasked with building a model to aid in building contracts for books with 
-multiple authors. As a part of this model we need to create an Author model, a Book 
-model and a Contract model. Authors can have many books through contracts, and books 
-can have many authors through contacts.
+- A book can have many Authors
 
-## Tools & Resources 
-- [Github Repo](https://github.com/learn-co-curriculum/python-oo-many-to-many-book-contracts-lab)
-- [Python classes](https://docs.python.org/3/tutorial/classes.html)
+- A Contract connects one Author to one Book
 
-## Instructions
+This models real-world publishing agreements where multiple authors may collaborate on a book and authors may publish multiple books.
 
-### Task 1: Define the Problem
+### Relationship Structure
 
-Build a model a many to many relationship between Books and Authors:
+This lab demonstrates a classic many-to-many structure:
 
-* Build Book class
-* Build Author class
-* Build Contract class
-* Build connecting methods between all
+Author  ←→  Contract  ←→  Book
 
-### Task 2: Determine the Design
 
-#### Book:
-* Attributes:
-  * title (string)
-  * all (array) 
-* Methods:
-  * contracts()
-  * authors()
+The Contract class acts as a bridge (similar to a join table in databases).
 
-#### Authors:
-* Attributes:
-  * name (string)
-  * all (array)
-* Methods:
-  * contracts()
-  * books()
-  * sign_contracts(book,date,royalties)
-  * total_royalties()
+## Classes & Responsibilities
+### Book Class
+- Attributes
 
-#### Contracts:
-* Attributes:
-  * author (Author class), 
-  * book (Book class), 
-  * date (string), 
-  * royalties (integer)
-  * all (array)
-* Methods:
-  * contracts_by_date()
+title (string)
 
-### Task 3: Develop, Test, and Refine the Code
+all (class-level list tracking all Book instances)
 
-#### Step 1: Create feature branch
+- Methods
 
-#### Step 2: Create Book class
+contracts()
+Returns a list of Contract objects associated with this book.
 
-* `__init__`: title
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * authors()- This method should return a list of related authors using the Contract class as an intermediary
+authors()
+Returns a list of Author objects associated with this book via the Contract class.
 
-#### Step 3: Authors
+- Implementation Logic
 
-* `__init__`: name (string)
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * books()- This method should return a list of related books using the Contract class as an intermediary
-  * sign_contracts(book,date,royalties)- This method should create and return a new Contract object between the author and the specified book with the specified date and royalties
-  * total_royalties()- This method should return the total amount of royalties that the author has earned from all of their contracts
+Book does not directly store authors. Instead, it:
 
-#### Step 4: Contracts
+Looks through Contract.all;
 
-* `__init__`:
-  * author
-  * book
-  * date 
-  * royalties 
-* Class attributes: all
-* Properties: All properties should raise an exception if not valid
-  * author: Is an instance of Author class
-  * book:  Is an instance of Book class
-  * date: Is an instance of a str
-  * royalties:  Is an instance of an int
-* Class Methods: contracts_by_date()- This method should return all contracts that have the same date as the date passed into the method
+Finds contracts where contract.book == self;
 
-#### Step 6: Push feature branch and open a PR on GitHub
+Extracts the related authors;
 
-#### Step 7: Merge to main
+### Author Class
+- Attributes
 
-### Task 4: Document and Maintain
+name (string)
 
-Best Practice documentation steps:
-* Add comments to the code to explain purpose and logic, clarifying intent and functionality of your code to other developers.
-* Update README text to reflect the functionality of the application following https://makeareadme.com. 
-  * Add screenshot of completed work included in Markdown in README.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data
+all (class-level list tracking all Author instances)
 
-## Important Submission Note
+- Methods
 
-Before you submit your solution, you need to save your progress with git.
+contracts()
+Returns all Contract objects linked to this author.
 
-* Add your changes to the staging area by executing git add .
-* Create a commit by executing git commit -m "Your commit message"
-* Push your commits to GitHub by executing git push origin main
+books()
+Returns all Book objects associated with this author via Contract.
+
+This method enables navigation from Author → Contract → Book.
+
+sign_contract(book, date, royalties)
+Creates and returns a new Contract object connecting the author and the specified book.
+
+total_royalties()
+Returns the sum of royalties from all contracts belonging to the author.
+
+- Important Note
+
+The method name must be:
+
+sign_contract
+
+
+Singular — to match the test requirements.
+
+### Contract Class
+- Attributes
+
+author (must be an Author instance)
+
+book (must be a Book instance)
+
+date (string)
+
+royalties (integer)
+
+all (class-level list tracking all Contract instances)
+
+- Property Validation
+
+Each attribute is validated using @property and setters to ensure:
+
+author is an instance of Author
+
+book is an instance of Book
+
+date is a string
+
+royalties is an integer
+
+Invalid assignments raise TypeError.
+
+- Class Methods
+
+contracts_by_date(date)
+Returns all contracts matching the given date.
+
+## Key Concepts Demonstrated
+1. Many-to-Many Relationships
+
+Instead of storing lists directly inside Author or Book, we use a separate Contract class to manage connections.
+
+This mirrors how relational databases handle many-to-many relationships using join tables.
+
+2. Class-Level Tracking
+
+Each class maintains a class attribute all to track all created instances.
+
+This enables:
+
+- Relationship queries
+
+- Aggregation
+
+- Filtering
+
+- Analytics
+
+3. Data Integrity via Properties
+
+The Contract class uses property setters to enforce type validation.
+
+Important pattern:
+
+Inside __init__, attributes are assigned using:
+
+self.author = author
+self.book = book
+
+
+This ensures the setter runs and validation is applied.
+
+## Final Outcome
+The system successfully models a fully functional many-to-many relationship with validation, aggregation, and query capabilities.
