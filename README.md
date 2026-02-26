@@ -1,116 +1,121 @@
-# Many-to-many Object Relationships Lab
+ Many-to-Many Object Relationships Lab
+Overview
 
-Now that we have learned about several types of relationships it's time to build 
-one of our own. In this lab you will be creating a many-to many relationship in 
-python 
+This project implements a many-to-many relationship between Author and Book using a third class called Contract.
 
-## The Scenario 
+An:
 
-We are tasked with building a model to aid in building contracts for books with 
-multiple authors. As a part of this model we need to create an Author model, a Book 
-model and a Contract model. Authors can have many books through contracts, and books 
-can have many authors through contacts.
+Author can have many Books
 
-## Tools & Resources 
-- [Github Repo](https://github.com/learn-co-curriculum/python-oo-many-to-many-book-contracts-lab)
-- [Python classes](https://docs.python.org/3/tutorial/classes.html)
+Book can have many Authors
 
-## Instructions
+The relationship is managed through Contract
 
-### Task 1: Define the Problem
+The Contract class connects Authors and Books while storing:
 
-Build a model a many to many relationship between Books and Authors:
+Contract date
 
-* Build Book class
-* Build Author class
-* Build Contract class
-* Build connecting methods between all
+Royalties earned
 
-### Task 2: Determine the Design
+This mirrors how many-to-many relationships are implemented in real-world backend systems and databases.
 
-#### Book:
-* Attributes:
-  * title (string)
-  * all (array) 
-* Methods:
-  * contracts()
-  * authors()
+ Relationship Structure
 
-#### Authors:
-* Attributes:
-  * name (string)
-  * all (array)
-* Methods:
-  * contracts()
-  * books()
-  * sign_contracts(book,date,royalties)
-  * total_royalties()
+Instead of directly connecting:
 
-#### Contracts:
-* Attributes:
-  * author (Author class), 
-  * book (Book class), 
-  * date (string), 
-  * royalties (integer)
-  * all (array)
-* Methods:
-  * contracts_by_date()
+Author → Book
 
-### Task 3: Develop, Test, and Refine the Code
+We use:
 
-#### Step 1: Create feature branch
+Author ← Contract → Book
 
-#### Step 2: Create Book class
+Each Contract:
 
-* `__init__`: title
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * authors()- This method should return a list of related authors using the Contract class as an intermediary
+Belongs to one Author
 
-#### Step 3: Authors
+Belongs to one Book
 
-* `__init__`: name (string)
-* Class attributes- all
-* Methods:
-  * contracts()- This method should return a list of related contracts
-  * books()- This method should return a list of related books using the Contract class as an intermediary
-  * sign_contracts(book,date,royalties)- This method should create and return a new Contract object between the author and the specified book with the specified date and royalties
-  * total_royalties()- This method should return the total amount of royalties that the author has earned from all of their contracts
+Stores date and royalties
 
-#### Step 4: Contracts
+This is a standard many-to-many design pattern.
 
-* `__init__`:
-  * author
-  * book
-  * date 
-  * royalties 
-* Class attributes: all
-* Properties: All properties should raise an exception if not valid
-  * author: Is an instance of Author class
-  * book:  Is an instance of Book class
-  * date: Is an instance of a str
-  * royalties:  Is an instance of an int
-* Class Methods: contracts_by_date()- This method should return all contracts that have the same date as the date passed into the method
+Models Implemented
+ Book
 
-#### Step 6: Push feature branch and open a PR on GitHub
+Attributes
 
-#### Step 7: Merge to main
+title (string)
 
-### Task 4: Document and Maintain
+all (class-level list)
 
-Best Practice documentation steps:
-* Add comments to the code to explain purpose and logic, clarifying intent and functionality of your code to other developers.
-* Update README text to reflect the functionality of the application following https://makeareadme.com. 
-  * Add screenshot of completed work included in Markdown in README.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data
+Methods
 
-## Important Submission Note
+contracts() → Returns all related contracts
 
-Before you submit your solution, you need to save your progress with git.
+authors() → Returns all related authors
 
-* Add your changes to the staging area by executing git add .
-* Create a commit by executing git commit -m "Your commit message"
-* Push your commits to GitHub by executing git push origin main
+ Author
+
+Attributes
+
+name (string)
+
+all (class-level list)
+
+Methods
+
+contracts() → Returns all related contracts
+
+books() → Returns all related books
+
+sign_contract(book, date, royalties) → Creates new Contract
+
+total_royalties() → Returns total royalties earned
+
+ Contract
+
+Attributes
+
+author (Author instance)
+
+book (Book instance)
+
+date (string)
+
+royalties (integer)
+
+all (class-level list)
+
+Validations
+
+Author must be an Author instance
+
+Book must be a Book instance
+
+Date must be a str
+
+Royalties must be an int
+
+Class Methods
+
+contracts_by_date(date) → Returns all contracts for a specific date
+
+Running Tests
+
+This project uses pytest.
+
+Install pytest:
+pip install pytest
+Run tests:
+pytest
+
+Example Usage
+from many_to_many import Author, Book
+
+author = Author("Chimamanda")
+book = Book("Half of a Yellow Sun")
+
+contract = author.sign_contract(book, "01/01/2024", 5000)
+
+print(author.books())          
+print(book.authors())          
