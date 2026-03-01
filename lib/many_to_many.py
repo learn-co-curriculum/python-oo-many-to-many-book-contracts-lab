@@ -3,11 +3,11 @@ class Author:
     def __init__(self, name):
         self.name = name
 
-    def contracts():
-        pass
+    def contracts(self,):
+        return [c for c in Contract.all if c.author == self]
     
-    def books():
-        pass
+    def books(self):
+        return [c.book for c in self.contracts()]
     
     def sign_contracts(book,date,royalties):
         pass
@@ -21,9 +21,10 @@ class Book:
         self.title = title
         
     def contracts(self):
-        pass
+        return[b for b in Contract.all if b.book == self]
+    
     def authors(self):
-        pass
+        return[b.author for b  in self.contracts()]
 
 
 class Contract:
@@ -33,6 +34,7 @@ class Contract:
         self.book = book
         self.date = date
         self.royalties = royalties
+        Contract.all.append(self)
         
 #Author validation     
     @property
