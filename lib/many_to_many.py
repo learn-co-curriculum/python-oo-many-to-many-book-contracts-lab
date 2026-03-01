@@ -9,11 +9,13 @@ class Author:
     def books(self):
         return [c.book for c in self.contracts()]
     
-    def sign_contracts(book,date,royalties):
-        pass
+    def sign_contract(self, book, date, royalties):
+        new_contract = Contract(self, book, date, royalties)
+        return new_contract
     
-    def total_royalties():
-        pass
+    def total_royalties(self):
+        total_royalties = [c.royalties for c in self.contracts()]
+        return sum(total_royalties)
 
 class Book:
     all = []
@@ -80,6 +82,6 @@ class Contract:
             self._royalties = royalties
         else:
             raise ValueError
-
-    def contracts_by_date():
-        pass
+    @classmethod
+    def contracts_by_date(cls, date):
+        return [d for d in cls.all if d.date == date]
