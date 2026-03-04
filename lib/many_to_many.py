@@ -7,6 +7,9 @@ class Author:
         
     def contracts(self):
         return [c for c in Contract.all if c.author == self]
+    
+    def books(self):
+        return [c.book for c in self.contracts()]
 
 
 class Book:
