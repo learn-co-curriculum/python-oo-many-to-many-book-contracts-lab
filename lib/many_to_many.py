@@ -14,6 +14,9 @@ class Author:
     def sign_contract(self, book, date, royalties):
         new_contract = Contract(self, book, date, royalties)
         return new_contract
+    
+    def total_royalties(self):
+        return sum(c.royalties for c in self.contracts())
 
 
 class Book:
