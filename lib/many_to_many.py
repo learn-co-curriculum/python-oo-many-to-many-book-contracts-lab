@@ -10,6 +10,10 @@ class Author:
     
     def books(self):
         return [c.book for c in self.contracts()]
+    
+    def sign_contract(self, book, date, royalties):
+        new_contract = Contract(self, book, date, royalties)
+        return new_contract
 
 
 class Book:
