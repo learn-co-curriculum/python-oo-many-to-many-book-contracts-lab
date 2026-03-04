@@ -18,9 +18,18 @@ class Author:
     def total_royalties(self):
         return sum(c.royalties for c in self.contracts())
 
-
 class Book:
-    pass
+    all = []
+    
+    def __init__(self, title):
+        self.title = title
+        Book.all.append(self)
+        
+    def contracts(self):
+        return [c for c in Contract.all if c.book == self]
+    
+    def authors(self):
+        return [c.author for c in self.contracts()]
 
 
 class Contract:
