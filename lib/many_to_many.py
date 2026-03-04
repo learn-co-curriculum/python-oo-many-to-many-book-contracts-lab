@@ -84,4 +84,4 @@ class Contract:
             if isinstance(value, int) and 0 <= value <= 100:
                 self._royalties = value
             else:
-                raise Exception("Royalties must be an integer between 0 and 100")
+                raise Exception("Royalties must be an integer")
