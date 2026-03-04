@@ -45,3 +45,43 @@ class Contract:
         @property
         def author(self):
             return self._author
+        
+        @author.setter
+        def author(self, value):
+            if isinstance(value, Author):
+                self._author = value
+            else:
+                raise Exception("Author must be an instance of the Author class")
+            
+        @property
+        def book(self):
+            return self._book
+        
+        @book.setter
+        def book(self, value):
+            if isinstance(value, Book):
+                self._book = value
+            else:
+                raise Exception("Book must be an instance of the Book class")
+            
+        @property
+        def date(self):
+            return self._date
+        
+        @date.setter
+        def date(self, value):
+            if isinstance(value, str):
+                self._date = value
+            else:
+                raise Exception("Date must be a string")
+            
+        @property
+        def royalties(self):
+            return self._royalties
+        
+        @royalties.setter
+        def royalties(self, value):
+            if isinstance(value, int) and 0 <= value <= 100:
+                self._royalties = value
+            else:
+                raise Exception("Royalties must be an integer between 0 and 100")
