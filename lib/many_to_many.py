@@ -33,4 +33,15 @@ class Book:
 
 
 class Contract:
-    pass
+    all = []
+    
+    def __init__ (self, author, book, date, royalties):
+        self.author = author
+        self.book = book
+        self.date = date
+        self.royalties = royalties
+        Contract.all.append(self)
+        
+        @property
+        def author(self):
+            return self._author
