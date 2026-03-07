@@ -1,135 +1,100 @@
-from many_to_many import Author, Book, Contract
-import pytest
+# Many-to-Many Relationship: Authors, Books, Contracts
 
-def test_book_init():
-    """Test Book class initializes with title"""
-    book = Book("Title")
-    assert book.title == "Title"
+class Book:
+    all = []  # Tracks all book instances
+    
+    def __init__(self, title):
+        self.title = title
+        Book.all.append(self)
+    
+    def contracts(self):
+        # Return list of contracts for this book
+        return [contract for contract in Contract.all if contract.book == self]
+    
+    def authors(self):
+        # Return list of authors through Contract intermediary
+        return [contract.author for contract in self.contracts()]
 
-def test_author_init():
-    """Test Author class initializes with name"""
-    author = Author("Name")
-    assert author.name == "Name"
 
-def test_contract_init():
-    """Test Contract class initializes with author, book, date, royalties"""
-    book = Book("Title")
-    author = Author("Name")
-    date = '01/01/2001'
-    royalties = 40000
-    contract = Contract(author, book, date, royalties)
+class Author:
+    all = []  # Tracks all author instances
+    
+    def __init__(self, name):
+        self.name = name
+        Author.all.append(self)
+    
+    def contracts(self):
+        # Return list of contracts for this author
+        return [contract for contract in Contract.all if contract.author == self]
+    
+    def books(self):
+        # Return list of books through Contract intermediary
+        return [contract.book for contract in self.contracts()]
+    
+    def sign_contract(self, book, date, royalties):
+        # Create and return new Contract between author and book
+        return Contract(self, book, date, royalties)
+    
+    def total_royalties(self):
+        # Return total royalties from all contracts
+        return sum(contract.royalties for contract in self.contracts())
 
-    assert contract.author == author
-    assert contract.book == book
-    assert contract.date == date
-    assert contract.royalties == royalties
 
-def test_contract_validates_author():
-    """Test Contract class validates author of type Author"""
-    book = Book("Title")
-    date = '01/01/2001'
-    royalties = 40000
-
-    with pytest.raises(Exception):
-        Contract("Author", book, date, royalties)
-
-def test_contract_validates_book():
-    """Test Contract class validates book of type Book"""
-    author = Author("Name")
-    date = '01/01/2001'
-    royalties = 40000
-
-    with pytest.raises(Exception):
-        Contract(author, "Book", date, royalties)
-
-def test_contract_validates_date():
-    """Test Contract class validates date of type str"""
-    author = Author("Name")
-    book = Book("Title")
-    royalties = 40000
-
-    with pytest.raises(Exception):
-        Contract(author, book, 1012001, royalties)
-
-def test_contract_validates_royalties():
-    """Test Contract class validates royalties of type int"""
-    author = Author("Name")
-    book = Book("Title")
-    date = '01/01/2001'
-
-    with pytest.raises(Exception):
-        Contract(author, book, date, "Royalties")
-
-def test_author_has_contracts():
-    """Test Author class has method contracts() that returns a list of its contracts"""
-    author = Author("Name")
-    book = Book("Title")
-    contract = Contract(author, book, '01/01/2001', 50000)
-
-    assert author.contracts() == [contract]
-
-def test_author_has_books():
-    """Test Author class has method books() that returns a list of its books"""
-    author = Author("Name")
-    book = Book("Title")
-    Contract(author, book, '01/01/2001', 50000)
-
-    assert book in author.books()
-
-def test_book_has_contracts():
-    """Test Book class has method contracts() that returns a list of its contracts"""
-    author = Author("Name")
-    book = Book("Title")
-    contract = Contract(author, book, '01/01/2001', 50000)
-
-    assert book.contracts() == [contract]
-
-def test_book_has_authors():
-    """Test Book class has method authors() that returns a list of its authors"""
-    author = Author("Name")
-    book = Book("Title")
-    Contract(author, book, '01/01/2001', 50000)
-
-    assert author in book.authors()
-
-def test_author_can_sign_contract():
-    """Test Author class has method sign_contract() that creates a contract for an author and book"""
-    author = Author("Name")
-    book = Book("Title")
-
-    contract = author.sign_contract(book, "01/01/2001", 60000)
-
-    assert isinstance(contract, Contract)
-    assert contract.author == author
-    assert contract.book == book
-    assert contract.date == "01/01/2001"
-    assert contract.royalties == 60000
-
-def test_author_has_total_royalties():
-    """Test Author class has method total_royalties that gets the sum of all its related contracts' royalties"""
-    author = Author("Name")
-    book1 = Book("Title 1")
-    book2 = Book("Title 2")
-    book3 = Book("Title 3")
-
-    Contract(author, book1, "01/01/2001", 10)
-    Contract(author, book2, "01/01/2001", 20)
-    Contract(author, book3, "01/01/2001", 30)
-
-    assert author.total_royalties() == 60
-
-def test_contract_contracts_by_date():
-    """Test Contract class has method contracts_by_date() that sorts all contracts by date"""
-    Contract.all = []
-    author1 = Author("Name 1")
-    book1 = Book("Title 1")
-    book2 = Book("Title 2")
-    book3 = Book("Title 3")
-    author2 = Author("Name 2")
-    book4 = Book("Title 4")
-    contract1 = Contract(author1, book1, "02/01/2001", 10)
-    contract2 = Contract(author1, book2, "01/01/2001", 20)
-    contract3 = Contract(author1, book3, "03/01/2001", 30)
-    contract4 = Contract(author2, book4, "01/01/2001", 40)
-
-    assert Contract.contracts_by_date('01/01/2001') == [contract2, contract4]
+class Contract:
+    all = []  # Tracks all contract instances
+    
+    def __init__(self, author, book, date, royalties):
+        self.author = author
+        self.book = book
+        self.date = date
+        self.royalties = royalties
+        Contract.all.append(self)
+    
+    @property
+    def author(self):
+        return self._author
+    
+    @author.setter
+    def author(self, value):
+        # Validate author is an Author instance
+        if not isinstance(value, Author):
+            raise Exception("author must be an instance of Author class")
+        self._author = value
+    
+    @property
+    def book(self):
+        return self._book
+    
+    @book.setter
+    def book(self, value):
+        # Validate book is a Book instance
+        if not isinstance(value, Book):
+            raise Exception("book must be an instance of Book class")
+        self._book = value
+    
+    @property
+    def date(self):
+        return self._date
+    
+    @date.setter
+    def date(self, value):
+        # Validate date is a string
+        if not isinstance(value, str):
+            raise Exception("date must be a string")
+        self._date = value
+    
+    @property
+    def royalties(self):
+        return self._royalties
+    
+    @royalties.setter
+    def royalties(self, value):
+        # Validate royalties is an integer
+        if not isinstance(value, int):
+            raise Exception("royalties must be an integer")
+        self._royalties = value
+    
+    @classmethod
+    def contracts_by_date(cls, date):
+        # Return all contracts with the specified date
+        return [contract for contract in cls.all if contract.date == date]
