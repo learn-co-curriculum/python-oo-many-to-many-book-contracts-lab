@@ -114,3 +114,131 @@ Before you submit your solution, you need to save your progress with git.
 * Add your changes to the staging area by executing git add .
 * Create a commit by executing git commit -m "Your commit message"
 * Push your commits to GitHub by executing git push origin main
+
+
+
+Solution 
+
+
+# Book Contracts Management System
+
+## Overview
+
+A Python object-oriented application demonstrating a many-to-many
+relationship between Authors and Books through Contracts.
+
+An author can write multiple books, and each book can have multiple
+authors. Contracts connect authors and books while recording the
+agreement date and royalty amount.
+
+## Features
+
+- Create and manage authors.
+- Create and manage books.
+- Establish contracts between authors and books.
+- Retrieve all contracts associated with an author.
+- Retrieve all contracts associated with a book.
+- Find books written by an author.
+- Find authors associated with a book.
+- Calculate total royalties earned by an author.
+- Filter contracts by their signing date.
+- Validate contract attributes using Python properties.
+
+## Project Structure
+
+```text
+python-oo-many-to-many-book-contracts-lab/
+│
+├── lib/
+│   ├── many_to_many.py
+│   └── testing/
+│       ├── conftest.py
+│       └── test_many_to_many.py
+│
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE.md
+├── Pipfile
+└── pytest.ini
+```
+
+## Technologies
+
+- Python 3
+- Object-Oriented Programming (OOP)
+- Pytest
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Leonard371832/python-oo-many-to-many-book-contracts-lab.git
+```
+
+Navigate into the project:
+
+```bash
+cd python-oo-many-to-many-book-contracts-lab
+```
+
+Run the tests:
+
+```bash
+pytest
+```
+
+## Example Usage
+
+```python
+from many_to_many import Author, Book, Contract
+
+# Create authors and books
+author = Author("John Doe")
+book = Book("Python Programming")
+
+# Sign a contract
+contract = author.sign_contract(
+    book,
+    "01/01/2026",
+    50000
+)
+
+# Retrieve related records
+print(author.books())
+print(book.authors())
+print(author.contracts())
+
+# Calculate royalties
+print(author.total_royalties())
+
+# Find contracts by date
+print(Contract.contracts_by_date("01/01/2026"))
+```
+
+## Relationship Design
+
+The application uses a many-to-many relationship:
+
+- An Author can have multiple Contracts.
+- A Book can have multiple Contracts.
+- Each Contract belongs to one Author and one Book.
+
+The Contract class acts as the intermediary between Authors
+and Books.
+
+## Testing
+
+The application uses Pytest to verify class initialization,
+property validation, relationships, contract creation,
+royalty calculations and date filtering.
+
+## Project Screenshot
+
+Add a screenshot of the completed application and passing tests:
+
+![Completed application](screenshots/completed-tests.png)
+
+## Author
+
+Leonard371832
