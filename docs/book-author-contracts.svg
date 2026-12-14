@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title description">
+  <title id="title">Book and author contract relationship</title>
+  <desc id="description">Authors connect to books through contracts, with each contract storing a date and royalties.</desc>
+  <rect width="900" height="320" rx="18" fill="#f4f7fb"/>
+  <text x="450" y="46" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#172b4d">Books and Authors: many-to-many through Contracts</text>
+  <rect x="70" y="110" width="190" height="116" rx="12" fill="#ffffff" stroke="#1769aa" stroke-width="3"/>
+  <text x="165" y="151" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#172b4d">Author</text>
+  <text x="165" y="181" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#42526e">name</text>
+  <rect x="355" y="100" width="190" height="136" rx="12" fill="#e8f4ff" stroke="#1769aa" stroke-width="3"/>
+  <text x="450" y="143" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#172b4d">Contract</text>
+  <text x="450" y="174" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#42526e">date · royalties</text>
+  <text x="450" y="204" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#42526e">one author + one book</text>
+  <rect x="640" y="110" width="190" height="116" rx="12" fill="#ffffff" stroke="#1769aa" stroke-width="3"/>
+  <text x="735" y="151" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#172b4d">Book</text>
+  <text x="735" y="181" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#42526e">title</text>
+  <path d="M260 168h95M545 168h95" stroke="#1769aa" stroke-width="3" fill="none"/>
+  <path d="m345 160 10 8-10 8M630 160l10 8-10 8" stroke="#1769aa" stroke-width="3" fill="none"/>
+  <text x="307" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#42526e">many contracts</text>
+  <text x="592" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#42526e">many contracts</text>
+</svg>
